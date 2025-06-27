@@ -1,0 +1,13 @@
+from pathlib import Path
+
+
+def delete_file(relative_path: str, base_dir: str = 'src'):
+    try:
+        file_path = Path(base_dir) / relative_path
+        if file_path.exists() and file_path.is_file():
+            file_path.unlink()
+            return True
+        else:
+            return None
+    except Exception as e:
+        print(f"Ошибка при удалении файла: {e}")
