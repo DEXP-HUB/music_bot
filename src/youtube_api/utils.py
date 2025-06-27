@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-def delete_file(relative_path: str, base_dir: str = 'src'):
+def delete_file(relative_path: str, base_dir: str = 'src') -> bool | None:
     try:
         file_path = Path(base_dir) / relative_path
         if file_path.exists() and file_path.is_file():
