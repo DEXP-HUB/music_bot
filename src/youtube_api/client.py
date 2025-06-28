@@ -1,7 +1,7 @@
 import yt_dlp
 from ytmusicapi import YTMusic
 
-from config import YDL_OPTS
+from .config import YDL_OPTS
 
 
 def url_video_id(artist_name, track_name):
