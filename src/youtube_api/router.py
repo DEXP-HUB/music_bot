@@ -1,6 +1,6 @@
 from aiogram import Router, F
 from aiogram.types import Message, FSInputFile
-from aiogram.filters import CommandStart, Command
+from aiogram.filters import CommandStart
 
 from .client import download_track
 
@@ -19,6 +19,6 @@ async def get_track(message: Message):
     track_name = message.text
     download_track(track_name=track_name)
     audio_file = FSInputFile(
-        path=f'src/youtube_api/music/Группа крови.mp3', filename=track_name,
+        path=f'src/youtube_api/music/{track_name}.mp3', filename=track_name,
     )
     await message.answer_audio(audio=audio_file)
