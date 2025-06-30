@@ -1,7 +1,7 @@
 import yt_dlp
 from ytmusicapi import YTMusic
 
-from .config import YDL_OPTS
+from .config import ydl_opts
 
 
 def url_track_id(track_name):
@@ -14,5 +14,5 @@ def url_track_id(track_name):
 
 def download_track(track_name):
     url = url_track_id(track_name)
-    with yt_dlp.YoutubeDL(YDL_OPTS) as ydl:
+    with yt_dlp.YoutubeDL(ydl_opts(track_name)) as ydl:
         ydl.download([url])
