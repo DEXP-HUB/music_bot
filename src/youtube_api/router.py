@@ -3,6 +3,7 @@ from aiogram.types import Message, FSInputFile
 from aiogram.filters import CommandStart
 
 from .client import download_track
+from .utils import delete_file
 
 
 router = Router(name=__name__)
@@ -22,3 +23,4 @@ async def get_track(message: Message):
         path=f'src/youtube_api/music/{track_name}.mp3', filename=track_name,
     )
     await message.answer_audio(audio=audio_file)
+    delete_file(relative_path=f'youtube_api/music/{track_name}.mp3')
