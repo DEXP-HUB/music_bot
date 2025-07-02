@@ -19,6 +19,3 @@ def get_url_track(track_name, limit=1, filter_type='songs'):
     tracks_data = search_tracks(track_name, limit=limit, filter_type=filter_type)
     url = f"https://music.youtube.com/watch?v={tracks_data[0]['videoId']}"
     return url
-
-
-print(get_names_tracks('Кино'))  # Example usage to test the function
