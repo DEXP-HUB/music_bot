@@ -34,5 +34,6 @@ async def get_keyboard_tracks(message: Message):
 
 @router.callback_query(F.data)
 async def callback_music(callback: CallbackQuery):
-    await callback.answer(text='This is a music callback!')
-    print(callback.data)
+    await callback.answer(text='Dowdloading track...')
+    download_track(track_id=callback.data)
+    

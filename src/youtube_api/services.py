@@ -21,7 +21,6 @@ def search_tracks(track_name, limit=1, filter_type='songs'):
     return tracks_data
 
 
-def get_url_track(track_name, limit=1, filter_type='songs'):
-    tracks_data = search_tracks(track_name, limit=limit, filter_type=filter_type)
-    url = f"https://music.youtube.com/watch?v={tracks_data[0]['videoId']}"
+def get_url_track(track_id):
+    url = f"https://music.youtube.com/watch?v={track_id}"
     return url
