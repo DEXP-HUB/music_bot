@@ -23,20 +23,13 @@ async def start_command(message: Message):
 
 
 @router.message(F.text)
-async def get_track(message: Message):
-    # await message.answer(text='Downloading track...')
+async def get_keyboard_tracks(message: Message):
     track_name = message.text
     keyboard = CreateInlineKeyboard(artist_name=track_name, limit=5, filter_type='songs')
     await message.answer(
-        text=f'Ищу трек: {track_name}...',
+        text=f'Вот найденные треки по запросу "{track_name}"',
         reply_markup=keyboard.create_keyboard(),
     )
-    # download_track(track_name=track_name)
-    # audio_file = FSInputFile(
-    #     path=f'src/youtube_api/music/{track_name}.mp3', filename=track_name,
-    # )
-    # await message.answer_audio(audio=audio_file)
-    # delete_file(relative_path=f'youtube_api/music/{track_name}.mp3')
 
 
 @router.callback_query(F.data)
