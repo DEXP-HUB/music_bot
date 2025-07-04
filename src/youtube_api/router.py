@@ -5,6 +5,7 @@ from aiogram.filters import CommandStart
 from .client import download_track
 from .utils import delete_file, get_slice_string, get_fsinput_obj
 from .buttons import CreateInlineKeyboard
+from .services import search_track_name_keyboard
 
 
 router = Router(name=__name__)
@@ -35,15 +36,16 @@ async def get_keyboard_tracks(message: Message):
 @router.callback_query(F.data)
 async def get_music(callback: CallbackQuery):
     await callback.answer(text='Dowdloading track...')
-    name_track = get_slice_string(
-        string=callback.message.text, pattern=r'"(.*?)"', group=1,
+    inline_keyboard = callback.model_dump()['message']['reply_markup']['inline_keyboard']
+    track_name = search_track_name_keyboard(
+        inline_keyboard=inline_keyboard, callback_data=callback.data,
     )
     track_id = callback.data
-    download_track(track_id=track_id, track_name=name_track)
-    track = get_fsinput_obj(
-        path_file=f'src/youtube_api/music/{name_track}.mp3',
-        name_file=name_track,
+    download_track(track_id=track_id, track_name=track_name)
+    audio = get_fsinput_obj(
+        path_file=f'src/youtube_api/music/{track_name}.mp3',
+        name_file=track_name,
         format_file='mp3',
     )
-    await callback.message.answer_audio(audio=track, caption=f'Трек: {name_track}')
-    delete_file(relative_path=f'/youtube_api/music/{name_track}.mp3')
+    await callback.message.answer_audio(audio=audio, caption=f'Трек: {track_name}')
+    delete_file(relative_path=f'/youtube_api/music/{track_name}.mp3')
