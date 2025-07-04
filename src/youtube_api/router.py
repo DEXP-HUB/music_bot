@@ -36,4 +36,8 @@ async def get_keyboard_tracks(message: Message):
 async def callback_music(callback: CallbackQuery):
     await callback.answer(text='Dowdloading track...')
     download_track(track_id=callback.data)
-    
+    track = FSInputFile(
+        path=f'src/youtube_api/music/{callback.data}.mp3', filename=f'{callback.data}.mp3',
+    )
+    await callback.message.answer_audio(audio=track, caption=f'Трек: {callback.data}')
+    delete_file(relative_path=f'/youtube_api/music/{callback.data}.mp3')
