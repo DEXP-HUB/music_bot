@@ -1,3 +1,5 @@
+import re
+
 from pathlib import Path
 
 
@@ -20,3 +22,5 @@ def get_url_track(track_id):
     return url
 
 
+def get_slice_string(string, pattern, group):
+    return re.search(pattern, string).group(group)

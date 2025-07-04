@@ -5,7 +5,7 @@ from aiogram.types import Message, FSInputFile, CallbackQuery
 from aiogram.filters import CommandStart
 
 from .client import download_track
-from .utils import delete_file
+from .utils import delete_file, get_slice_string
 from .button import CreateInlineKeyboard
 
 
@@ -35,9 +35,11 @@ async def get_keyboard_tracks(message: Message):
 
 
 @router.callback_query(F.data)
-async def callback_music(callback: CallbackQuery):
+async def get_music(callback: CallbackQuery):
     await callback.answer(text='Dowdloading track...')
-    name_track = re.search(r'"(.*?)"', callback.message.text).group(1)
+    name_track = get_slice_string(
+        string=callback.message.text, pattern=r'"(.*?)"', group=1,
+    )
     track_id = callback.data
     download_track(track_id=track_id, track_name=name_track)
     track = FSInputFile(
