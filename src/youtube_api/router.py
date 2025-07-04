@@ -5,7 +5,7 @@ from aiogram.types import Message, FSInputFile, CallbackQuery
 from aiogram.filters import CommandStart
 
 from .client import download_track
-from .utils import delete_file, get_slice_string
+from .utils import delete_file, get_slice_string, get_fsinput_obj
 from .button import CreateInlineKeyboard
 
 
@@ -42,8 +42,10 @@ async def get_music(callback: CallbackQuery):
     )
     track_id = callback.data
     download_track(track_id=track_id, track_name=name_track)
-    track = FSInputFile(
-        path=f'src/youtube_api/music/{name_track}.mp3', filename=f'{name_track}.mp3',
+    track = get_fsinput_obj(
+        path_file=f'src/youtube_api/music/{name_track}.mp3',
+        name_file=name_track,
+        format_file='mp3',
     )
     await callback.message.answer_audio(audio=track, caption=f'Трек: {name_track}')
     delete_file(relative_path=f'/youtube_api/music/{name_track}.mp3')
