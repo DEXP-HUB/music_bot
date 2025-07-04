@@ -1,3 +1,5 @@
+import re
+
 from aiogram import Router, F
 from aiogram.types import Message, FSInputFile, CallbackQuery
 from aiogram.filters import CommandStart
@@ -35,9 +37,11 @@ async def get_keyboard_tracks(message: Message):
 @router.callback_query(F.data)
 async def callback_music(callback: CallbackQuery):
     await callback.answer(text='Dowdloading track...')
-    download_track(track_id=callback.data)
+    name_track = re.search(r'"(.*?)"', callback.message.text).group(1)
+    track_id = callback.data
+    download_track(track_id=track_id, track_name=name_track)
     track = FSInputFile(
-        path=f'src/youtube_api/music/{callback.data}.mp3', filename=f'{callback.data}.mp3',
+        path=f'src/youtube_api/music/{name_track}.mp3', filename=f'{name_track}.mp3',
     )
-    await callback.message.answer_audio(audio=track, caption=f'Трек: {callback.data}')
-    delete_file(relative_path=f'/youtube_api/music/{callback.data}.mp3')
+    await callback.message.answer_audio(audio=track, caption=f'Трек: {name_track}')
+    delete_file(relative_path=f'/youtube_api/music/{name_track}.mp3')
