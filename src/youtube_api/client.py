@@ -1,7 +1,7 @@
 import yt_dlp
 
 from .config import ydl_opts
-from .services import get_url_track
+from .utils import get_url_track
 
 
 def download_track(track_id, track_name):

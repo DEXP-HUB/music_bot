@@ -13,3 +13,10 @@ def delete_file(relative_path: str, base_dir: str = 'src') -> bool | None:
 
     except Exception as e:
         print(f"Ошибка при удалении файла: {e}")
+
+
+def get_url_track(track_id):
+    url = f"https://music.youtube.com/watch?v={track_id}"
+    return url
+
+
