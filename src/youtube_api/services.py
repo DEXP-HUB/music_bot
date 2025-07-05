@@ -4,16 +4,16 @@ from ytmusicapi import YTMusic
 
 
 class TracksData:
-    def __init__(self, track_name, limit=1, filter_type='songs'):
+    def __init__(self, track_name: str, limit: int = 1, filter_type: str = 'songs'):
         self.tracks_data = search_tracks(track_name, limit=limit, filter_type=filter_type)
 
-    def get_names(self):
+    def get_names(self) -> List[str]:
         return [track['title'] for track in self.tracks_data]
 
-    def get_artist_names(self):
+    def get_artists_names(self) -> List[str]:
         return [track['artists'][0]['name'] for track in self.tracks_data]
 
-    def get_track_ids(self):
+    def get_tracks_ids(self) -> List[str]:
         return [track['videoId'] for track in self.tracks_data]
 
 
