@@ -17,7 +17,7 @@ class TracksData:
         return [track['videoId'] for track in self.tracks_data]
 
 
-def search_tracks(track_name, limit=1, filter_type='songs'):
+def search_tracks(track_name: str, limit: str = 1, filter_type: str = 'songs') -> List[dict]:
     ytmusic = YTMusic()
     tracks_data = ytmusic.search(f"{track_name}", filter=filter_type, limit=limit)
     return tracks_data
