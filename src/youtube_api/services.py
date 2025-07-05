@@ -1,3 +1,5 @@
+from typing import List, Dict
+
 from ytmusicapi import YTMusic
 
 
@@ -21,7 +23,9 @@ def search_tracks(track_name, limit=1, filter_type='songs'):
     return tracks_data
 
 
-def search_track_name_keyboard(inline_keyboard, callback_data):
+def search_track_name_keyboard(
+    inline_keyboard: List[List[Dict[str, str | None]]], callback_data: str,
+) -> str:
     for button in inline_keyboard:
         if button[0]['callback_data'] == callback_data:
             return button[0]['text']
