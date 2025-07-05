@@ -19,7 +19,7 @@ def delete_file(relative_path: str, base_dir: str = 'src') -> bool | None:
         print(f"Ошибка при удалении файла: {e}")
 
 
-def get_url_track(track_id):
+def get_url_track(track_id: str) -> str:
     url = f"https://music.youtube.com/watch?v={track_id}"
     return url
 
@@ -28,7 +28,7 @@ def get_slice_string(string, pattern, group):
     return re.search(pattern, string).group(group)
 
 
-def get_fsinput_obj(path_file, name_file, format_file):
+def get_fsinput_obj(path_file: str, name_file: str, format_file: str) -> FSInputFile:
     return FSInputFile(
         path=path_file,
         filename=f'{name_file}.{format_file}',

@@ -3,7 +3,7 @@ from aiogram.types import Message, CallbackQuery
 from aiogram.filters import CommandStart
 
 from .client import download_track
-from .utils import delete_file, get_slice_string, get_fsinput_obj
+from .utils import delete_file, get_fsinput_obj
 from .buttons import CreateInlineKeyboard
 from .services import search_track_name_keyboard
 
