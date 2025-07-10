@@ -1,20 +1,14 @@
 import asyncio
 import logging
 import sys
-import pathlib
-import os
-
-from dotenv import load_dotenv
 
 from aiogram import Bot, Dispatcher
 
 from src.youtube_api import main_router
+from src.config import settings
 
 
-env_path = pathlib.Path(__file__).parent.parent / ".env"
-load_dotenv(dotenv_path=env_path)
-
-bot = Bot(token=os.getenv("TEST_BOT_TOKEN"))
+bot = Bot(token=settings.TEST_BOT_TOKEN)
 dispatcher = Dispatcher()
 dispatcher.include_routers(main_router)
 
