@@ -7,9 +7,8 @@ from src.youtube_api import main_router
 from src.config import settings
 
 
-token_bot = (settings.PROD_BOT_TOKEN if settings.ENV == 'dev' else settings.TEST_BOT_TOKEN)
 app = FastAPI()
-bot = Bot(token=token_bot)
+bot = Bot(token=settings.BOT_TOKEN)
 dispatcher = Dispatcher()
 dispatcher.include_routers(main_router)
 

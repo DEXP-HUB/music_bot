@@ -4,9 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    ENV: str
-    TEST_BOT_TOKEN: str
-    PROD_BOT_TOKEN: str
+    BOT_TOKEN: str
     WEB_HOOK_URL: str
     WEB_HOOK_PATH: str
     WEB_HOOK_SECRET: str
