@@ -1,7 +1,7 @@
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 
-from .services import TracksData
+from src.youtube_api.services import TracksData
 
 
 class CreateInlineKeyboard:

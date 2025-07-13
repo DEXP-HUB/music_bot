@@ -1,29 +1,16 @@
 from aiogram import Router, F
 from aiogram.types import Message, CallbackQuery
-from aiogram.filters import CommandStart
 
-from .client import download_track
-from .utils import delete_file, get_fsinput_obj
+from ..youtube_api.client import download_track
+from ..youtube_api.utils import delete_file, get_fsinput_obj
 from .buttons import CreateInlineKeyboard
-from .services import search_track_name_keyboard
+from ..youtube_api.services import search_track_name_keyboard
 
 
-router = Router(name=__name__)
+music_router = Router(name=__name__)
 
 
-@router.message(CommandStart())
-async def start_command(message: Message):
-    await message.answer(
-        text='Привет! Я — Kifara, бот, который помогает находить и '
-        'отправлять музыку прямо из YouTube Music. С моей помощью ты можешь: '
-        '🎵 Искать треки по названию или исполнителю 📥 '
-        'Скачивать музыку в формате MP3 '
-        '🔍 Получать информацию о песнях, альбомах и артистах. '
-        'Просто отправь мне название песни или исполнителя, и я найду нужный трек для тебя.',
-    )
-
-
-@router.message(F.text)
+@music_router.message(F.text)
 async def get_keyboard_tracks(message: Message):
     track_name = message.text
     keyboard = CreateInlineKeyboard(artist_name=track_name, limit=5, filter_type='songs')
@@ -33,7 +20,7 @@ async def get_keyboard_tracks(message: Message):
     )
 
 
-@router.callback_query(F.data)
+@music_router.callback_query(F.data)
 async def get_music(callback: CallbackQuery):
     await callback.answer(text='Dowdloading track...')
     inline_keyboard = callback.model_dump()['message']['reply_markup']['inline_keyboard']
