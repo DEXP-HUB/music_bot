@@ -2,7 +2,8 @@ from aiogram import Router, F
 from aiogram.types import Message, CallbackQuery
 
 from ..youtube_api.client import download_track
-from ..youtube_api.utils import delete_file, get_fsinput_obj
+from ..youtube_api.utils import delete_file
+from .utils import get_fsinput_obj
 from .buttons import CreateInlineKeyboard
 from ..youtube_api.services import search_track_name_keyboard
 
