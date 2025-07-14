@@ -1,0 +1,3 @@
+[webhook]
+web_hook_url = "https://cfedfc16d155.ngrok-free.app"
+web_hook_path = "/bot/"
