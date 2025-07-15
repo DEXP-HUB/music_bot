@@ -10,7 +10,7 @@ from .webhook import lifespan
 webhook_router = APIRouter(lifespan=lifespan)
 
 
-@webhook_router.post(settings.WEB_HOOK_PATH)
+@webhook_router.post(settings.webhook.web_hook_path)
 async def response_status(request: Request):
     if request.headers.get("X-Telegram-Bot-Api-Secret-Token") != settings.WEB_HOOK_SECRET:
         raise HTTPException(status_code=403, detail="Invalid secret token")
