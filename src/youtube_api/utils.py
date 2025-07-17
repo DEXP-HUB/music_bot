@@ -15,6 +15,6 @@ def delete_file(relative_path: str, base_dir: str = 'src') -> bool | None:
         print(f"Ошибка при удалении файла: {e}")
 
 
-def get_url_track(track_id: str) -> str:
+async def get_url_track(track_id: str) -> str:
     url = f"https://music.youtube.com/watch?v={track_id}"
     return url

@@ -1,9 +1,10 @@
+import asyncio
+
 from aiogram import Router, F
 from aiogram.types import Message, CallbackQuery
 
-from ..youtube_api.client import download_track
-from ..youtube_api.utils import delete_file
-from .utils import get_fsinput_obj, search_track_name_keyboard
+from .utils import search_track_name_keyboard
+from .services import process_track
 from .buttons import CreateInlineKeyboard
 
 
@@ -28,11 +29,4 @@ async def get_music(callback: CallbackQuery):
         inline_keyboard=inline_keyboard, callback_data=callback.data,
     )
     track_id = callback.data
-    download_track(track_id=track_id, track_name=track_name)
-    audio = get_fsinput_obj(
-        path_file=f'src/youtube_api/music/{track_name}.mp3',
-        name_file=track_name,
-        format_file='mp3',
-    )
-    await callback.message.answer_audio(audio=audio, caption=f'Трек: {track_name}')
-    delete_file(relative_path=f'/youtube_api/music/{track_name}.mp3')
+    asyncio.create_task(process_track(track_id, track_name, callback))
