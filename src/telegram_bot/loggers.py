@@ -7,11 +7,7 @@ def logger_command():
     logger.setLevel(logging.DEBUG)
 
     formatter = logging.Formatter(
-        fmt="%(asctime)s | "
-        "%(levelname)s | "
-        "%(name)s | "
-        "%(funcName)s | "
-        "%(message)s",
+        fmt="%(levelname)s:     %(asctime)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
