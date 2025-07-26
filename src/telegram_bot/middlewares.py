@@ -16,14 +16,19 @@ class LoggerMiddleware(BaseMiddleware):
         event: Message,
         data: Dict[str, Any],
     ) -> Any:
-        user_data = event.from_user
-        user_id = user_data.id
-        user_command = event.text
-        user_name = f'@{user_data.username}'
-        user_full_name = user_data.full_name
+        try:
+            user_data = event.from_user
+            user_id = user_data.id
+            user_command = event.text
+            user_name = f'@{user_data.username}'
+            user_full_name = user_data.full_name
 
-        self.logger.info(
-            msg=f"{user_id} | {user_name} | {user_full_name} | {user_command} |",
-        )
-
-        await handler(event, data)
+            self.logger.info(
+                msg=f"{user_id} | {user_name} | {user_full_name} | {user_command} |",
+            )
+            await handler(event, data)
+        except Exception as e:
+            self.logger.error(
+                msg=f"{user_id} | {user_name} | {user_full_name} | {user_command} |",
+                exc_info=e,
+            )
