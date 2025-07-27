@@ -7,8 +7,8 @@ from src.telegram_bot.loggers import logger_command
 
 
 class LoggerMiddleware(BaseMiddleware):
-    def __init__(self):
-        self.logger = logger_command()
+    def __init__(self, name: str):
+        self.logger = logger_command(name=name)
 
     async def __call__(
         self,
@@ -26,6 +26,7 @@ class LoggerMiddleware(BaseMiddleware):
             self.logger.info(
                 msg=f"{user_id} | {user_name} | {user_full_name} | {user_command} |",
             )
+
             await handler(event, data)
         except Exception as e:
             self.logger.error(

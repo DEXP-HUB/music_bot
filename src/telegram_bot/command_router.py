@@ -4,8 +4,8 @@ from aiogram.filters import CommandStart
 
 from src.telegram_bot.middlewares import LoggerMiddleware
 
-command_router = Router()
-command_router.message.middleware(LoggerMiddleware())
+command_router = Router(name='Command Router')
+command_router.message.middleware(LoggerMiddleware(name='Command Router'))
 
 
 @command_router.message(CommandStart())

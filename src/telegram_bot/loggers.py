@@ -2,12 +2,12 @@ import pathlib
 import logging
 
 
-def logger_command():
-    logger = logging.getLogger(name='Command Router')
+def logger_command(name: str):
+    logger = logging.getLogger(name=name)
     logger.setLevel(logging.DEBUG)
 
     formatter = logging.Formatter(
-        fmt="%(levelname)s:     %(asctime)s | %(message)s",
+        fmt="%(levelname)s:     %(asctime)s | %(name)s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     )
 
