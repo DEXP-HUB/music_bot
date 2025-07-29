@@ -12,7 +12,7 @@ async def lifespan(router: APIRouter):
     await bot.set_webhook(
         url=f'{settings.webhook.web_hook_address}{settings.webhook.web_hook_path}',
         secret_token=settings.WEB_HOOK_SECRET,
-        drop_pending_updates=True,
+        drop_pending_updates=settings.webhook.drop_pending_updates,
     )
     yield
     await bot.delete_webhook()
