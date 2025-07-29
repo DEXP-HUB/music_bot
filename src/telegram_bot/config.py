@@ -10,7 +10,7 @@ from pydantic_settings import (
 
 
 class WebHook(BaseModel):
-    web_hook_url: str
+    web_hook_address: str
     web_hook_path: str
 
 
