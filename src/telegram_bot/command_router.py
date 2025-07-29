@@ -2,10 +2,10 @@ from aiogram import Router
 from aiogram.types import Message
 from aiogram.filters import CommandStart
 
-from src.telegram_bot.middlewares import LoggerMiddleware
+from src.telegram_bot.middlewares import LoggerCommandMiddleware
 
 command_router = Router(name='Command Router')
-command_router.message.middleware(LoggerMiddleware(name='Command Router'))
+command_router.message.middleware(LoggerCommandMiddleware(name='Command Router'))
 
 
 @command_router.message(CommandStart())
