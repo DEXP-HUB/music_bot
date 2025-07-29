@@ -8,9 +8,11 @@ from .config import settings
 
 @asynccontextmanager
 async def lifespan(router: APIRouter):
+    await bot.delete_webhook()
     await bot.set_webhook(
         url=f'{settings.webhook.web_hook_url}{settings.webhook.web_hook_path}',
         secret_token=settings.WEB_HOOK_SECRET,
+        drop_pending_updates=True,
     )
     yield
     await bot.delete_webhook()
