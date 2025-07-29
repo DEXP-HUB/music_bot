@@ -3,12 +3,15 @@ import asyncio
 from aiogram import Router, F
 from aiogram.types import Message, CallbackQuery
 
-from .utils import search_track_name_keyboard
-from .services import process_track
-from .buttons import CreateInlineKeyboard
+from src.telegram_bot.utils import search_track_name_keyboard
+from src.telegram_bot.services import process_track
+from src.telegram_bot.buttons import CreateInlineKeyboard
+from src.telegram_bot.middlewares import LoggerCommandMiddleware, LoggerCallbackMiddleware
 
 
 music_router = Router(name=__name__)
+music_router.message.middleware(LoggerCommandMiddleware(name='Music Router Command'))
+music_router.callback_query.middleware(LoggerCallbackMiddleware(name='Music Router Callback'))
 
 
 @music_router.message(F.text)
