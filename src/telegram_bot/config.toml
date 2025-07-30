@@ -1,0 +1,4 @@
+[webhook]
+web_hook_address = "https://4efdb9b6749b.ngrok-free.app"
+web_hook_path = "/bot/"
+drop_pending_updates = true

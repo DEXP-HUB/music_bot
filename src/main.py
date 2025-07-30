@@ -1,21 +1,19 @@
-import asyncio
-import logging
-import sys
+import uvicorn
 
-from aiogram import Bot, Dispatcher
+from fastapi import FastAPI
 
-from src.youtube_api import main_router
-
-
-bot = Bot(token='7118796148:AAF05rJp1LEx7CHYajAbwVF45s1w_lv2-vg')
-dispatcher = Dispatcher()
-dispatcher.include_routers(main_router)
+from src.telegram_bot.webhook_router import webhook_router
+from src.config import uvicorn_log_config
 
 
-async def main():
-    await dispatcher.start_polling(bot)
+app = FastAPI()
+app.include_router(webhook_router)
 
 
 if __name__ == '__main__':
-    logging.basicConfig(level=logging.INFO, stream=sys.stdout)
-    asyncio.run(main())
+    uvicorn.run(
+        app=app,
+        host='0.0.0.0',
+        port=8000,
+        log_config=uvicorn_log_config,
+    )

@@ -1,0 +1,8 @@
+[ydl]
+format = "bestaudio/best"
+outtmpl = "src/youtube_api/music/"
+
+[ydl_post_processors]
+key = "FFmpegExtractAudio"
+preferredcodec = "mp3"
+preferredquality = "192"
