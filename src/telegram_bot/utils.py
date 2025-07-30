@@ -2,6 +2,8 @@ from typing import List, Dict
 
 from aiogram.types import FSInputFile
 
+from src.database import redis
+
 
 def get_fsinput_obj(path_file: str, name_file: str, format_file: str) -> FSInputFile:
     return FSInputFile(
@@ -16,3 +18,9 @@ def search_track_name_keyboard(
     for button in inline_keyboard:
         if button[0]['callback_data'] == callback_data:
             return button[0]['text']
+
+
+async def cached_user_id(user_id: str, name: str):
+    async with redis.pipeline() as pipe:
+        await pipe.set(name=name, value=user_id, ex=10)
+        await pipe.execute()
