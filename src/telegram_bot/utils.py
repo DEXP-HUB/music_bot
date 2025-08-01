@@ -20,7 +20,7 @@ def search_track_name_keyboard(
             return button[0]['text']
 
 
-async def cached_user_id(user_id: str, name: str):
+async def cached_user_id(user_id: str):
     async with redis.pipeline() as pipe:
-        await pipe.set(name=name, value=user_id, ex=30)
+        await pipe.set(name=f'user:{user_id}', value=user_id, ex=30)
         await pipe.execute()
