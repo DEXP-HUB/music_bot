@@ -15,11 +15,17 @@ class WebHook(BaseModel):
     drop_pending_updates: bool
 
 
+class SetMyDescription(BaseModel):
+    description: str
+    language_code: str
+
+
 class Settings(BaseSettings):
     BOT_TOKEN: str
     WEB_HOOK_SECRET: str
 
     webhook: WebHook
+    set_my_description: SetMyDescription
 
     model_config = SettingsConfigDict(
         toml_file=pathlib.Path(__file__).parent / 'config.toml',

@@ -2,3 +2,7 @@
 web_hook_address = "https://3a16791bbef2.ngrok-free.app"
 web_hook_path = "/bot/"
 drop_pending_updates = true
+
+[set_my_description]
+description = "Я — Kifara, бот который помогает находить и отправлять музыку прямо из YouTube Music. С моей помощью ты можешь: 🎵 Искать треки по названию или исполнителю 📥 Скачивать музыку в формате MP3. Просто отправь мне название песни или исполнителя, и я найду нужный трек для тебя."
+language_code = "ru"
