@@ -4,7 +4,7 @@ from aiogram import Router, F
 from aiogram.types import Message, CallbackQuery
 
 from src.telegram_bot.utils import search_track_name_keyboard
-from src.telegram_bot.services import process_track
+from src.telegram_bot.services import process_track, data_process_track
 from src.telegram_bot.buttons import CreateInlineKeyboard
 from src.telegram_bot.filters import CheckUserInRedis
 from src.telegram_bot.middlewares import (
@@ -30,9 +30,5 @@ async def get_keyboard_tracks(message: Message):
 @music_router.callback_query(CheckUserInRedis())
 async def get_music(callback: CallbackQuery):
     await callback.answer(text='Получение трека...')
-    inline_keyboard = callback.model_dump()['message']['reply_markup']['inline_keyboard']
-    track_name = search_track_name_keyboard(
-        inline_keyboard=inline_keyboard, callback_data=callback.data,
-    )
-    track_id = callback.data
-    asyncio.create_task(process_track(track_id, track_name, callback))
+    track_data = data_process_track(callback=callback)
+    asyncio.create_task(process_track(track_data=track_data))
