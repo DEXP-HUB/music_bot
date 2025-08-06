@@ -1,0 +1,9 @@
+.idea/
+__pycache__/
+.vscode/
+venv/
+*.log
+.pytest_cache
+.gitignore
+.flake8
+.git/
