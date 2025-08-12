@@ -4,7 +4,6 @@ from fastapi import APIRouter
 
 from .bot import bot
 from .config import settings
-from .utils import get_fsinput_obj
 
 
 @asynccontextmanager
